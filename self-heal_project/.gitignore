@@ -1,0 +1,25 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+terraform.tfvars
+*.auto.tfvars
+.terraform.lock.hcl.bak
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Runtime output
+reports/*
+!reports/.gitkeep
+
+# Secrets / local
+.env
+*.pem
+.DS_Store
