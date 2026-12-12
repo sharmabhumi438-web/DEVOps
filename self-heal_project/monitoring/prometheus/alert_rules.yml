@@ -1,0 +1,21 @@
+groups:
+  - name: demo-app
+    rules:
+      - alert: DemoAppDown
+        expr: up{job="demo-app"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Demo app {{ $labels.container_name }} is not responding to scrapes"
+
+      - alert: HighErrorRate
+        expr: |
+          sum by (container_name) (rate(http_requests_total{status=~"5.."}[30s]))
+            /
+          sum by (container_name) (rate(http_requests_total[30s])) > 0.5
+        for: 15s
+        labels:
+          severity: high
+        annotations:
+          summary: "More than 50% of requests to {{ $labels.container_name }} are failing with 5xx"
