@@ -1,0 +1,34 @@
+name: AI Failure Analysis
+
+# Runs AFTER the CI workflow finishes. If CI failed, an LLM (GitHub Models free tier)
+# reads the failed job logs and posts a root-cause + fix suggestion on the PR (or opens an issue).
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  actions: read          # download job logs
+  contents: read
+  issues: write          # open an issue for non-PR failures
+  pull-requests: write   # comment on PRs
+  models: read           # call GitHub Models (free)
+
+jobs:
+  analyze:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      # workflow_run checks out the DEFAULT branch, never untrusted PR code (safe by design)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Analyze failed run with AI
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          LLM_PROVIDER: github_models
+        run: python scripts/ci_failure_analyzer.py
