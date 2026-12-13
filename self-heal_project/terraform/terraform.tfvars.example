@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and edit. terraform.tfvars is git-ignored.
+
+# --- AI engine (pick one; all are free) ---
+llm_provider = "ollama"            # "ollama" | "github_models" | "none"
+ollama_model = "llama3.2:3b"
+# github_token = "ghp_xxx"         # needed for github_models or to auto-open GitHub issues
+# github_repository = "you/aiops-self-healing-platform"
+
+# --- Safety ---
+dry_run = false                    # true = analyse + report only, never restart anything
+
+# --- Platform specifics ---
+# docker_host = "npipe:////./pipe/docker_engine"   # Windows Docker Desktop
+# docker_socket_path = "/var/run/docker.sock"
