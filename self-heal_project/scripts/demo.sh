@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# End-to-end demo: break the app on purpose and watch the AI responder heal it.
 set -euo pipefail
 
 APP="${APP_URL:-http://localhost:8000}"
@@ -26,7 +25,7 @@ trap 'kill $TRAFFIC_PID 2>/dev/null || true' EXIT
 echo; echo "== Scenario 1: process crash =="
 curl -s -X POST "$APP/chaos/crash" && echo
 echo "   waiting for Prometheus -> Alertmanager -> AI responder -> restart ..."
-sleep 5   # let the crash happen first
+sleep 5   
 wait_healthy && echo "   HEALED: app is healthy again"
 
 echo "   (waiting ${COOLDOWN:-30}s + margin so the restart-loop cooldown can expire)"
