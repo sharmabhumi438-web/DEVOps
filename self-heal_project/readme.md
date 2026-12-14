@@ -3,7 +3,6 @@
 > **Terraform-provisioned observability stack where an LLM triages production alerts and safely auto-remediates them, plus an AI assistant that explains failed CI pipelines.**
 > 100% free tooling. Runs on your laptop. Zero cloud bills.
 
-[![CI](https://github.com/<YOUR_USER>/aiops-self-healing-platform/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 ![Terraform](https://img.shields.io/badge/IaC-Terraform-7B42BC)
 ![Docker](https://img.shields.io/badge/Containers-Docker-2496ED)
 ![Prometheus](https://img.shields.io/badge/Monitoring-Prometheus-E6522C)
