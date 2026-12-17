@@ -1,0 +1,3 @@
+﻿<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:u="example.users">
+  <soap:Body><u:get_user><u:id>1</u:id></u:get_user></soap:Body>
+</soap:Envelope>

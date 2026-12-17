@@ -1,0 +1,4 @@
+﻿syntax = "proto3";
+service UserService { rpc GetUser (UserRequest) returns (User); }
+message UserRequest { int32 id = 1; }
+message User { int32 id = 1; string name = 2; }
